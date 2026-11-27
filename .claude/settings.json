@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Read","Edit",
+      "Bash(git status)", "Bash(git diff:*)", "Bash(git log:*)",
+      "Bash(npm test)", "Bash(npm run lint)", "Bash(npm run migrate)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push)"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Read(./secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "WebFetch",
+      "Bash(git reset --hard)",
+      "Bash(git push --force)",
+      "Bash(sudo:*)",
+      "Bash(rm -rf)"
+    ],
+    "defaultMode": "plan",
+    "disableBypassPermissionsMode": "disable"
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowLocalBinding": true
+    }
+  }
+}
