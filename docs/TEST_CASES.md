@@ -6,11 +6,11 @@
 
 Technique key: **E2E** end-to-end workflow · **VAL** client-side validation · **BYP-UI** / **BYP-API** bypass testing · **ACC** access control · **NET** network failure
 
-The **Status** column shows the Chromium run on 29 Nov 2026. Each failure links to its bug report in `BUGS.md`.
+The **Status** column shows the run on 29 Nov 2026. Firefox and WebKit gave exactly the same results as Chromium (39 pass / 22 fail each). Each failure links to its bug report in `BUGS.md`.
 
 ## 1. Registration & Authentication (`e2e/tests/auth.spec.ts`)
 
-| ID | Title | Technique | Preconditions | Steps | Expected result | Status (Chromium) |
+| ID | Title | Technique | Preconditions | Steps | Expected result | Status (all 3 browsers) |
 |---|---|---|---|---|---|---|
 | TC01 | Register a new user | E2E | none | Open /#/register, enter unique name, email, password, click Sign up | Redirected home, logged in (username in navbar); one Users row; password stored as bcrypt hash; token in localStorage | Pass |
 | TC02 | Register with an existing email | E2E (negative) | User A exists | Sign up with A's email | "Email already exists" error; still on register page; still one row for that email | Pass |
@@ -23,7 +23,7 @@ The **Status** column shows the Chromium run on 29 Nov 2026. Each failure links 
 
 ## 2. Articles (`e2e/tests/articles.spec.ts`)
 
-| ID | Title | Technique | Preconditions | Steps | Expected result | Status (Chromium) |
+| ID | Title | Technique | Preconditions | Steps | Expected result | Status (all 3 browsers) |
 |---|---|---|---|---|---|---|
 | TC09 | Publish an article | E2E | Logged in | Open editor, fill title, description, body, tags "testing playwright", click Publish | Article page shows title, body, tags; Articles row with correct author; TagList has both tags | Pass |
 | TC10 | Article listed on author profile | E2E | Article exists | Open /#/profile/<author> | Article appears under My Articles | Pass |
@@ -37,7 +37,7 @@ The **Status** column shows the Chromium run on 29 Nov 2026. Each failure links 
 
 ## 3. Comments, Favorites, Follow, Settings (`e2e/tests/social.spec.ts`)
 
-| ID | Title | Technique | Preconditions | Steps | Expected result | Status (Chromium) |
+| ID | Title | Technique | Preconditions | Steps | Expected result | Status (all 3 browsers) |
 |---|---|---|---|---|---|---|
 | TC18 | Post a comment | E2E | Logged in, article exists | Write a comment, click Post Comment | Comment shown with author; Comments row saved | Pass |
 | TC19 | Delete own comment | E2E | Own comment exists | Click trash icon, confirm | Comment removed from page and DB | Pass |
@@ -50,7 +50,7 @@ The **Status** column shows the Chromium run on 29 Nov 2026. Each failure links 
 
 ## 4. Bypass testing (`e2e/tests/bypass.spec.ts`)
 
-| ID | Title | Technique | Client-side rule bypassed | Input | Expected result | Status (Chromium) |
+| ID | Title | Technique | Client-side rule bypassed | Input | Expected result | Status (all 3 browsers) |
 |---|---|---|---|---|---|---|
 | TC26 | Sign-up invalid email | BYP-UI | `type=email`, `required` | email "not-an-email…" | Server rejects; error shown; no Users row | Fail (BUG-03) |
 | TC27 | Sign-up empty username | BYP-UI | `required` | username empty | "A username is required"; no row | Pass |
@@ -69,7 +69,7 @@ The **Status** column shows the Chromium run on 29 Nov 2026. Each failure links 
 
 ## 5. Unauthorized access (`e2e/tests/access.spec.ts`)
 
-| ID | Title | Technique | Preconditions | Steps | Expected result | Status (Chromium) |
+| ID | Title | Technique | Preconditions | Steps | Expected result | Status (all 3 browsers) |
 |---|---|---|---|---|---|---|
 | TC40 | Editor while logged out | ACC (UI) | Logged out | Open /#/editor | Redirected home; no editor | Pass |
 | TC41 | Settings while logged out | ACC (UI) | Logged out | Open /#/settings | Redirected home | Pass |
@@ -86,7 +86,7 @@ The **Status** column shows the Chromium run on 29 Nov 2026. Each failure links 
 
 ## 6. Network failures (`e2e/tests/network.spec.ts`)
 
-| ID | Title | Technique | Simulation | Steps | Expected result | Status (Chromium) |
+| ID | Title | Technique | Simulation | Steps | Expected result | Status (all 3 browsers) |
 |---|---|---|---|---|---|---|
 | TC52 | Login, server 500 | NET | POST /api/users/login → 500 | Log in | Error message shown; stays on login | Pass |
 | TC53 | Login, connection lost | NET | login request aborted | Log in | App stays usable; error shown | Fail (BUG-14) |

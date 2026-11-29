@@ -2,7 +2,7 @@
 
 **Tool:** Playwright · **Workers:** 1 (serial, shared database) · **Machine:** MacBook Air, macOS, Node.js v24, PostgreSQL 16
 
-## Overall (Chromium, 29 Nov 2026)
+## Overall (per browser, 29 Nov 2026)
 
 | Total | Passed | Failed | Pass rate | Duration |
 |---|---|---|---|---|
@@ -39,10 +39,10 @@ All 22 failures come from application bugs (19 distinct bugs, see `BUGS.md`). No
 |---|---|---|---|---|---|
 | Chromium | Blink | 61 | 39 | 22 | 63.9 % |
 | Firefox | Gecko | 61 | 39 | 22 | 63.9 % |
-| WebKit | WebKit (Safari) | 61 | 37 | 24 | 60.7 % ¹ |
-| **All browsers** | | **183** | **115** | **68** | **62.8 %** |
+| WebKit | WebKit (Safari) | 61 | 39 | 22 | 63.9 % ¹ |
+| **All browsers** | | **183** | **117** | **66** | **63.9 %** |
 
-¹ The first WebKit run reported 37 / 24: TC03 and TC06 failed with a Playwright `ENOENT … .trace` error, not an assertion. The Firefox and WebKit runs had been started at the same time and deleted each other's files in the shared `test-results` folder. Each browser now has its own output folder (`test-results/<browser>`), so re-run WebKit on its own and update this row (expected: 39 / 22).
+¹ The first WebKit run reported 37 / 24: TC03 and TC06 failed with a Playwright `ENOENT … .trace` error, not an assertion, because the Firefox and WebKit runs were started at the same time and deleted each other's files in the shared `test-results` folder. Each browser now writes to its own folder (`test-results/<browser>`). The WebKit re-run on its own gave 39 / 22, the same as the other browsers, and TC03/TC06 passed.
 
 ## Cross-browser differences
 - The same 22 tests fail in all three browsers, so every bug is browser-independent (they are server-side or React logic bugs).
