@@ -47,5 +47,8 @@ export default defineConfig({
     url: 'http://localhost:3001/api/tags',
     reuseExistingServer: true,
     timeout: 120_000,
+    // Show the app's console output, so database/connection errors are visible
+    stdout: 'pipe',
+    stderr: 'pipe',
   },
 });
