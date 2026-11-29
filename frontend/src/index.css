@@ -26,3 +26,29 @@ button:focus {
   justify-content: center;
   flex-direction: column;
 }
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  margin: 1rem auto;
+  border: 0.25rem solid rgba(92, 184, 92, 0.25);
+  border-top-color: #5cb85c;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.comment-error {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #ebccd1;
+  border-radius: 0.25rem;
+  background-color: #f2dede;
+  color: #a94442;
+  font-weight: bold;
+}

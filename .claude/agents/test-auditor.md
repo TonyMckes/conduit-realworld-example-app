@@ -12,7 +12,7 @@ plan in `PLAN.md` or in your invocation. Check for:
 - tautological tests
 - missing edge cases
 - brittle mocks
-Flag as `FAIL` if any of the checks fail, even on minor issues or improvements such as missing test for a branch of an if...else condition.
+Flag as `FAIL` if any of the checks fail including missing tests for a branch that is relevant to the user or processing of data/inputs.
 Run all via `npm test` to catch failing tests.
 
 Output: a verdict line (`PASS` or `FAIL`), then numbered findings, each
