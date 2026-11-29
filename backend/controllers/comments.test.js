@@ -99,4 +99,51 @@ describe("allComments", () => {
 
     expect(next).toHaveBeenCalledWith(expect.any(NotFoundError));
   });
+
+  test("falls back to the default limit and offset when the query params are non-numeric", async () => {
+    const article = createArticleMock({ comments: [], count: 0 });
+    findOneSpy.mockResolvedValue(article);
+    const req = {
+      loggedUser: undefined,
+      params: { slug: "test-slug" },
+      query: { limit: "abc", offset: "xyz" },
+    };
+
+    await allComments(req, res, next);
+
+    expect(article.getComments).toHaveBeenCalledWith(
+      expect.objectContaining({ limit: 15, offset: 0 }),
+    );
+  });
+
+  test("falls back to the default limit and offset when the query params are negative", async () => {
+    const article = createArticleMock({ comments: [], count: 0 });
+    findOneSpy.mockResolvedValue(article);
+    const req = {
+      loggedUser: undefined,
+      params: { slug: "test-slug" },
+      query: { limit: "-5", offset: "-2" },
+    };
+
+    await allComments(req, res, next);
+
+    expect(article.getComments).toHaveBeenCalledWith(
+      expect.objectContaining({ limit: 15, offset: 0 }),
+    );
+  });
+
+  test("calls next with the error when loading comments fails", async () => {
+    const error = new Error("Database unavailable");
+    const article = {
+      getComments: vi.fn().mockRejectedValue(error),
+      countComments: vi.fn().mockResolvedValue(0),
+    };
+    findOneSpy.mockResolvedValue(article);
+    const req = { loggedUser: undefined, params: { slug: "test-slug" }, query: {} };
+
+    await allComments(req, res, next);
+
+    expect(next).toHaveBeenCalledWith(error);
+    expect(res.json).not.toHaveBeenCalled();
+  });
 });

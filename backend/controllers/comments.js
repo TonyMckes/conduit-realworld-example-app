@@ -13,6 +13,11 @@ const allComments = async (req, res, next) => {
     const { loggedUser } = req;
     const { slug } = req.params;
 
+    let limit = parseInt(req.query.limit);
+    let offset = parseInt(req.query.offset);
+    if (!Number.isInteger(limit) || limit < 0) limit = 15;
+    if (!Number.isInteger(offset) || offset < 0) offset = 0;
+
     const article = await Article.findOne({ where: { slug: slug } });
     if (!article) throw new NotFoundError("Article");
 
@@ -20,13 +25,17 @@ const allComments = async (req, res, next) => {
       include: [
         { model: User, as: "author", attributes: { exclude: ["email"] } },
       ],
+      limit,
+      offset: offset * limit,
+      order: [["createdAt", "ASC"]],
     });
+    const commentsCount = await article.countComments();
 
     for (const comment of comments) {
       await appendFollowers(loggedUser, comment);
     }
 
-    res.json({ comments });
+    res.json({ comments, commentsCount });
   } catch (error) {
     next(error);
   }

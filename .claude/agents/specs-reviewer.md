@@ -15,7 +15,7 @@ context. The approved plan is either restated in your invocation or in
 
 Check, in order:
 - **S**ecurity — parameterised `pg` queries only; no secrets; input
-  validated at the route boundary.
+  validated at the route boundary; authentication and authorization checked; scanned for new attack surface.
 - **P**atterns — routes → services → models layering; shared `logger`,
   never `console.log`; existing conventions.
 - **E**dge cases — empty/null/boundary values; error paths; does a test
