@@ -122,6 +122,43 @@ The following command will build the production version of the app:
 npm run start
 ```
 
+## End-to-End Testing (CSE731 Software Testing Project)
+
+Functional E2E tests written with [Playwright](https://playwright.dev/) live in [`e2e/`](e2e). They cover registration/authentication, article CRUD with database checks, comments/favorites/follow/settings, **bypass testing** (client-side technique), unauthorized access and simulated network failures, on Chromium, Firefox and WebKit.
+
+- Test case list: [`docs/TEST_CASES.md`](docs/TEST_CASES.md)
+- Bug reports: [`docs/BUGS.md`](docs/BUGS.md)
+
+### 1. Start PostgreSQL
+
+```bash
+docker run --name conduit-db -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
+```
+
+(Or use a local PostgreSQL install with user `postgres` / password `postgres`.)
+
+### 2. Configure and start the app
+
+```bash
+cp backend/.env.example backend/.env     # Windows: copy backend\.env.example backend\.env
+npm install
+npm run sqlz -- db:create
+npm run dev                              # frontend :3000, API :3001
+```
+
+### 3. Install and run the tests (in a second terminal)
+
+```bash
+cd e2e
+npm install
+npx playwright install                   # downloads Chromium, Firefox and WebKit
+npx playwright test                      # all browsers
+npx playwright test --project=chromium   # a single browser
+npx playwright show-report               # HTML report with pass/fail, screenshots, traces
+```
+
+If your database settings differ from `backend/.env.example`, set `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_HOST` and `DB_PORT` before running the tests.
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
