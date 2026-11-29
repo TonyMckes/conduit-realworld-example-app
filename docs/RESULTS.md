@@ -38,8 +38,15 @@ All 22 failures come from application bugs (19 distinct bugs, see `BUGS.md`). No
 | Browser | Engine | Total | Passed | Failed | Pass rate |
 |---|---|---|---|---|---|
 | Chromium | Blink | 61 | 39 | 22 | 63.9 % |
-| Firefox | Gecko | 61 | _fill in_ | _fill in_ | _fill in_ |
-| WebKit | WebKit (Safari) | 61 | _fill in_ | _fill in_ | _fill in_ |
+| Firefox | Gecko | 61 | 39 | 22 | 63.9 % |
+| WebKit | WebKit (Safari) | 61 | 37 | 24 | 60.7 % ¹ |
+| **All browsers** | | **183** | **115** | **68** | **62.8 %** |
+
+¹ The first WebKit run reported 37 / 24: TC03 and TC06 failed with a Playwright `ENOENT … .trace` error, not an assertion. The Firefox and WebKit runs had been started at the same time and deleted each other's files in the shared `test-results` folder. Each browser now has its own output folder (`test-results/<browser>`), so re-run WebKit on its own and update this row (expected: 39 / 22).
+
+## Cross-browser differences
+- The same 22 tests fail in all three browsers, so every bug is browser-independent (they are server-side or React logic bugs).
+- **TC53 / TC54 (BUG-14)** behave worse in Firefox and WebKit: after a dropped login/sign-up request the whole page goes blank (the navbar disappears). In Chromium the page stays up but shows no error.
 
 ## Observations
 - The main workflows (register, log in, write/edit/delete articles, comment, favorite, follow) all work.

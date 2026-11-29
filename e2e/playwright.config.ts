@@ -35,10 +35,11 @@ export default defineConfig({
   },
 
   // Cross-browser: Chromium (Chrome/Edge), Firefox (Gecko) and WebKit (Safari)
+  // Each browser writes to its own results folder, so runs can't delete each other's files.
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, outputDir: 'test-results/chromium' },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, outputDir: 'test-results/firefox' },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, outputDir: 'test-results/webkit' },
   ],
 
   webServer: {
