@@ -37,6 +37,14 @@ dist
 .env.test.local
 .env.production.local
 
+# Playwright (e2e tests)
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+e2e/playwright/.cache/
+e2e/results.json
+
 #log files
 npm-debug.log*
 yarn-debug.log*

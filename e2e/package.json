@@ -1,0 +1,21 @@
+{
+  "name": "conduit-e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end functional tests for the Conduit app (CSE731 Software Testing project)",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "pg": "^8.13.1"
+  }
+}
