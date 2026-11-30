@@ -1,0 +1,16 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+
+  pre_build:
+    commands:
+      - npm ci
+
+  build:
+    commands:
+      - npm run build -w frontend
+      - aws s3 sync frontend/dist "s3://${FRONTEND_BUCKET}" --delete
+      - aws cloudfront create-invalidation --distribution-id "${DISTRIBUTION_ID}" --paths "/*"
