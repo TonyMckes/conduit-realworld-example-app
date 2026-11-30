@@ -1,0 +1,30 @@
+
+version: 0.0
+os: linux
+
+files:
+  - source: /
+    destination: /opt/conduit/app
+
+file_exists_behavior: OVERWRITE
+
+hooks:
+  ApplicationStop:
+    - location: scripts/stop.sh
+      timeout: 60
+      runas: root
+
+  AfterInstall:
+    - location: scripts/after_install.sh
+      timeout: 900
+      runas: root
+
+  ApplicationStart:
+    - location: scripts/start.sh
+      timeout: 120
+      runas: root
+
+  ValidateService:
+    - location: scripts/validate.sh
+      timeout: 180
+      runas: root

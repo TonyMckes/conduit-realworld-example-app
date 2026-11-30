@@ -1,0 +1,4 @@
+project_name = "conduit-realworld"
+aws_region = "ap-south-1"
+github_repository = "dhrumil1608/conduit-realworld-example-app"
+github_branch = "develop"

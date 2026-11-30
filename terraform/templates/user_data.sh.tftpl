@@ -1,0 +1,34 @@
+#!/bin/bash
+set -euxo pipefail
+exec > >(tee -a /var/log/user-data.log) 2>&1
+
+# Create the application configuration directory.
+mkdir -p /etc/conduit
+
+# Write non-secret environment metadata.
+cat > /etc/conduit/conduit.env <<EOF
+AWS_REGION=${aws_region}
+ENVIRONMENT=${environment}
+PROJECT_NAME=${project_name}
+EOF
+chmod 644 /etc/conduit/conduit.env
+
+# Install the AWS CodeDeploy agent.
+source /etc/conduit/conduit.env
+sudo apt-get update
+sudo apt-get install -y ruby-full wget
+
+wget -q "https://aws-codedeploy-$${AWS_REGION}.s3.$${AWS_REGION}.amazonaws.com/latest/install" \
+  -O /tmp/codedeploy-install
+
+chmod +x /tmp/codedeploy-install
+sudo /tmp/codedeploy-install auto
+
+# Configure 2 GB swap space for the small EC2 instance.
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+
+# Enable swap automatically after reboot.
+echo '/swapfile none swap sw 0 0' >> /etc/fstab

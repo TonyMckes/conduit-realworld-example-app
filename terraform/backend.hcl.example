@@ -1,0 +1,7 @@
+
+bucket         = "conduit-tfstate-ACCOUNT_ID"
+key            = "conduit/dev/terraform.tfstate"
+region         = "ap-south-1"
+dynamodb_table = "conduit-tf-locks"
+encrypt        = true
+profile        = "aws-learning-new"

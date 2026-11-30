@@ -1,0 +1,27 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+
+  pre_build:
+    commands:
+      - npm ci -w backend
+
+  build:
+    commands:
+      - node --check backend/index.js
+
+artifacts:
+  files:
+    - appspec.yml
+    - ecosystem.config.js
+    - package.json
+    - package-lock.json
+    - scripts/**/*
+    - backend/**/*
+  exclude-paths:
+    - backend/node_modules/**/*
+    - backend/.env

@@ -50,3 +50,7 @@ terraform/*.tfplan
 terraform/backend.hcl
 terraform/dev.tfvars
 terraform/prod.tfvars
+
+# Local Terraform backups and review files
+*.backup
+terraform/*-review.txt
