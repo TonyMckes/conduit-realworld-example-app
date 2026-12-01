@@ -62,3 +62,4 @@ startServer();
 // Phase 3 backend pipeline trigger test
 // Phase 3 backend trigger verification - December 1 2026
 // Backend trigger retest after GitHub connection authorization - December 1 2026
+// Phase 3 backend-only path filter verification - December 1 2026
